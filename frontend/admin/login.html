@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#2563eb',600:'#1d4ed8',700:'#1e40af',900:'#172554'}}}}}</script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+  <div class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-6">
+        <a href="/" class="inline-flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white grid place-items-center font-bold">U</div>
+          <div class="text-left">
+            <div class="font-bold text-slate-900 leading-tight">Bengkel UTC</div>
+            <div class="text-[11px] text-slate-500 -mt-0.5">Panel Admin</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+        <h1 class="text-2xl font-bold text-slate-900">Login Admin</h1>
+        <p class="mt-1 text-sm text-slate-500">Masuk untuk mengelola permintaan servis dan status tiket.</p>
+
+        <div id="errorBox" class="hidden mt-5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
+
+        <form id="loginForm" class="mt-6 space-y-4">
+          <div>
+            <label for="username" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+            <input id="username" name="username" type="text" required autocomplete="username" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Masukkan username" />
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Masukkan password" />
+          </div>
+          <button id="loginBtn" type="submit" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 disabled:opacity-60">
+            Masuk
+          </button>
+        </form>
+
+        <p class="mt-5 text-xs text-slate-500">Akses ini khusus admin Bengkel UTC. Pastikan Anda logout setelah selesai.</p>
+      </div>
+
+      <div class="mt-5 text-center">
+        <a href="/" class="text-sm text-slate-500 hover:text-slate-700">&larr; Kembali ke website</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('errorBox');
+    const loginBtn = document.getElementById('loginBtn');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    // Redirect if already logged in
+    (async () => {
+      try {
+        await apiFetch('/admin/me');
+        window.location.href = '/admin/dashboard.html';
+      } catch (_) { /* not logged in */ }
+    })();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Memproses...';
+      try {
+        await apiFetch('/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: form.username.value.trim(),
+            password: form.password.value,
+          }),
+        });
+        window.location.href = '/admin/dashboard.html';
+      } catch (err) {
+        showError(err.message || 'Login gagal.');
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Masuk';
+      }
+    });
+  </script>
+</body>
+</html>

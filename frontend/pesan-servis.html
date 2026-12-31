@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ajukan permintaan servis elektronik/gadget di Bengkel UTC dan dapatkan nomor tiket.">
+  <title>Pesan Servis - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <div class="leading-tight">
+            <span class="block font-bold text-slate-900">Bengkel UTC</span>
+            <span class="block text-[11px] text-slate-500 -mt-0.5">Servis Elektronik & Gadget</span>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a data-nav href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+          <a data-nav href="layanan.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+          <a data-nav href="cek-status.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+          <a data-nav href="artikel.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+          <a data-nav href="kontak.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="pesan-servis.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm">Pesan Servis</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg data-icon="open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg data-icon="close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-100 mt-1 pt-3 space-y-1">
+        <a data-nav href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+        <a data-nav href="layanan.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+        <a data-nav href="cek-status.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+        <a data-nav href="artikel.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+        <a data-nav href="kontak.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        <a href="pesan-servis.html" class="block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 text-center">Pesan Servis</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-blue-600 font-semibold text-sm">Form pemesanan</p>
+        <h1 class="mt-2 text-3xl font-bold text-slate-900">Pesan Servis</h1>
+        <p class="mt-2 text-slate-600 max-w-2xl">Isi data di bawah ini untuk membuat tiket servis. Setelah terkirim, Anda akan mendapat nomor tiket untuk pelacakan status.</p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-2">
+          <div id="form-alert" class="hidden mb-4"></div>
+          <div id="success-panel" class="hidden mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+            <div class="flex items-start gap-3">
+              <div class="h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-semibold text-emerald-900 text-lg">Tiket servis berhasil dibuat</h2>
+                <p id="success-message" class="text-sm text-emerald-800 mt-1"></p>
+                <div class="mt-4 rounded-xl bg-white border border-emerald-200 p-4">
+                  <p class="text-xs text-slate-500 uppercase tracking-wide">Nomor Tiket Anda</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-3">
+                    <p id="success-ticket" class="text-2xl font-extrabold text-slate-900 tracking-wide"></p>
+                    <button id="copy-ticket-btn" type="button" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-300 text-sm text-slate-700 hover:bg-slate-50">Salin</button>
+                  </div>
+                  <p class="mt-2 text-xs text-slate-500">Simpan nomor tiket ini untuk mengecek status servis.</p>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <a id="success-track-link" href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Cek Status Tiket</a>
+                  <button id="new-ticket-btn" type="button" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-white">Buat tiket baru</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="ticket-form" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5" novalidate>
+            <div>
+              <h2 class="font-semibold text-slate-900">Data Pelanggan</h2>
+              <p class="text-sm text-slate-500 mt-1">Informasi untuk keperluan konfirmasi servis.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="customer_name" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
+                <input id="customer_name" name="customer_name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Contoh: Budi Santoso" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <p class="field-error mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+              <div>
+                <label for="customer_phone" class="block text-sm font-medium text-slate-700 mb-1">Nomor HP/WhatsApp <span class="text-rose-500">*</span></label>
+                <input id="customer_phone" name="customer_phone" type="tel" required minlength="8" maxlength="30" autocomplete="tel" placeholder="Contoh: 081234567890" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <p class="field-error mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+            </div>
+            <div>
+              <label for="customer_email" class="block text-sm font-medium text-slate-700 mb-1">Email <span class="text-slate-400 font-normal">(opsional)</span></label>
+              <input id="customer_email" name="customer_email" type="email" maxlength="120" autocomplete="email" placeholder="nama@email.com" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+              <p class="field-error mt-1 text-xs text-rose-600 hidden"></p>
+            </div>
+
+            <hr class="border-slate-200">
+            <div>
+              <h2 class="font-semibold text-slate-900">Detail Perangkat</h2>
+              <p class="text-sm text-slate-500 mt-1">Jelaskan perangkat dan keluhan yang dialami.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="service_id" class="block text-sm font-medium text-slate-700 mb-1">Jenis Layanan <span class="text-slate-400 font-normal">(opsional)</span></label>
+                <select id="service_id" name="service_id" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                  <option value="">Pilih layanan (opsional)</option>
+                </select>
+                <p id="service-hint" class="mt-1 text-xs text-slate-500">Memuat daftar layanan...</p>
+              </div>
+              <div>
+                <label for="device_type" class="block text-sm font-medium text-slate-700 mb-1">Jenis Perangkat <span class="text-rose-500">*</span></label>
+                <input id="device_type" name="device_type" type="text" required minlength="2" maxlength="80" placeholder="Contoh: Laptop / HP / Printer" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <p class="field-error mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+            </div>
+            <div>
+              <label for="brand_model" class="block text-sm font-medium text-slate-700 mb-1">Merk / Model <span class="text-rose-500">*</span></label>
+              <input id="brand_model" name="brand_model" type="text" required minlength="2" maxlength="120" placeholder="Contoh: Asus VivoBook 14 / iPhone 12" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+              <p class="field-error mt-1 text-xs text-rose-600 hidden"></p>
+            </div>
+            <div>
+              <label for="complaint" class="block text-sm font-medium text-slate-700 mb-1">Keluhan / Masalah <span class="text-rose-500">*</span></label>
+              <textarea id="complaint" name="complaint" rows="5" required minlength="5" maxlength="2000" placeholder="Jelaskan keluhan perangkat secara singkat dan jelas..." class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+              <div class="mt-1 flex justify-between gap-4">
+                <p class="field-error text-xs text-rose-600 hidden"></p>
+                <p id="complaint-count" class="text-xs text-slate-400 ml-auto">0/2000</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-600">
+              <p class="font-medium text-slate-700">Catatan</p>
+              <ul class="mt-2 list-disc list-inside space-y-1 text-xs sm:text-sm">
+                <li>Nomor tiket akan ditampilkan setelah form berhasil dikirim.</li>
+                <li>Simpan nomor tiket untuk mengecek status perbaikan.</li>
+                <li>Jam operasional: Senin–Kamis, 07.00–15.00.</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+              <button id="submit-btn" type="submit" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-sm">
+                <span id="submit-btn-text">Kirim Permintaan Servis</span>
+              </button>
+              <p class="text-xs text-slate-500">Dengan mengirim, Anda setuju dihubungi terkait proses servis.</p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h3 class="font-semibold text-slate-900">Butuh bantuan cepat?</h3>
+            <p class="mt-2 text-sm text-slate-600">Hubungi kami untuk konfirmasi sebelum datang.</p>
+            <div class="mt-4 space-y-3 text-sm">
+              <a href="https://wa.me/6283899674625" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-700 hover:text-blue-700">
+                <span class="h-9 w-9 rounded-lg bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+                  <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.252-.149-2.868.853.853-2.868-.149-.252A8 8 0 1112 20z"/></svg>
+                </span>
+                <span><span class="block font-medium text-slate-900">WhatsApp</span><span class="text-slate-500">+62 838-9967-4625</span></span>
+              </a>
+              <div class="flex items-center gap-3 text-slate-700">
+                <span class="h-9 w-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </span>
+                <span><span class="block font-medium text-slate-900">Jam Operasional</span><span class="text-slate-500">Senin–Kamis, 07.00–15.00</span></span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-700">
+                <span class="h-9 w-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+                <span><span class="block font-medium text-slate-900">Alamat</span><span class="text-slate-500">Universitas Darussalam Gontor, Gedung Zubair Lantai 2</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-blue-50 rounded-2xl border border-blue-100 p-6">
+            <h3 class="font-semibold text-slate-900">Alur setelah kirim</h3>
+            <ol class="mt-3 space-y-3 text-sm text-slate-700">
+              <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center shrink-0">1</span><span>Tiket masuk dengan status <span class="font-medium">Menunggu Konfirmasi</span>.</span></li>
+              <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center shrink-0">2</span><span>Admin/teknisi memperbarui status pengerjaan.</span></li>
+              <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center shrink-0">3</span><span>Anda lacak progres lewat halaman Cek Status.</span></li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <span class="font-bold text-white">Bengkel UTC</span>
+        </div>
+        <p class="text-sm text-slate-400">Layanan servis elektronik & gadget. Cepat, transparan, dan terpercaya.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="layanan.html" class="hover:text-white">Layanan</a></li>
+          <li><a href="pesan-servis.html" class="hover:text-white">Pesan Servis</a></li>
+          <li><a href="cek-status.html" class="hover:text-white">Cek Status</a></li>
+          <li><a href="artikel.html" class="hover:text-white">Artikel/FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Kontak</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Universitas Darussalam Gontor, Gedung Zubair Lantai 2</li>
+          <li>Senin–Kamis, 07.00–15.00</li>
+          <li><a href="https://wa.me/6283899674625" class="hover:text-white" target="_blank" rel="noopener">WhatsApp: +62 838-9967-4625</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Lacak Tiket</h4>
+        <p class="text-sm text-slate-400 mb-3">Sudah punya nomor tiket? Cek progresnya di sini.</p>
+        <a href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Cek Status</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
+        <span>&copy; 2026 Bengkel UTC. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.getElementById('ticket-form');
+    const alertBox = document.getElementById('form-alert');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitBtnText = document.getElementById('submit-btn-text');
+
+    function showAlert(message, type = 'error') {
+      const styles = type === 'error'
+        ? 'border-rose-200 bg-rose-50 text-rose-800'
+        : 'border-blue-200 bg-blue-50 text-blue-800';
+      alertBox.className = `mb-4 rounded-xl border p-4 text-sm ${styles}`;
+      alertBox.textContent = message;
+      alertBox.classList.remove('hidden');
+    }
+    function clearAlert() { alertBox.classList.add('hidden'); alertBox.textContent = ''; }
+
+    function setFieldError(input, message) {
+      const err = input.parentElement.querySelector('.field-error');
+      if (message) {
+        input.classList.add('border-rose-400', 'focus:ring-rose-500', 'focus:border-rose-500');
+        input.classList.remove('border-slate-300');
+        if (err) { err.textContent = message; err.classList.remove('hidden'); }
+      } else {
+        input.classList.remove('border-rose-400', 'focus:ring-rose-500', 'focus:border-rose-500');
+        input.classList.add('border-slate-300');
+        if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      }
+    }
+
+    function validate() {
+      let ok = true;
+      const name = form.customer_name;
+      const phone = form.customer_phone;
+      const email = form.customer_email;
+      const device = form.device_type;
+      const brand = form.brand_model;
+      const complaint = form.complaint;
+
+      const nameVal = name.value.trim();
+      if (nameVal.length < 2) { setFieldError(name, 'Nama minimal 2 karakter.'); ok = false; } else setFieldError(name, '');
+
+      const phoneVal = phone.value.trim();
+      if (phoneVal.length < 8) { setFieldError(phone, 'Nomor HP minimal 8 karakter.'); ok = false; }
+      else if (!/^[0-9+()\-\s]+$/.test(phoneVal)) { setFieldError(phone, 'Nomor HP hanya boleh berisi angka/simbol + ( ) - spasi.'); ok = false; }
+      else setFieldError(phone, '');
+
+      const emailVal = email.value.trim();
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { setFieldError(email, 'Format email tidak valid.'); ok = false; } else setFieldError(email, '');
+
+      if (device.value.trim().length < 2) { setFieldError(device, 'Jenis perangkat wajib diisi.'); ok = false; } else setFieldError(device, '');
+      if (brand.value.trim().length < 2) { setFieldError(brand, 'Merk/model wajib diisi.'); ok = false; } else setFieldError(brand, '');
+      if (complaint.value.trim().length < 5) { setFieldError(complaint, 'Keluhan minimal 5 karakter.'); ok = false; } else setFieldError(complaint, '');
+
+      return ok;
+    }
+
+    async function loadServicesForForm() {
+      const select = document.getElementById('service_id');
+      const hint = document.getElementById('service-hint');
+      try {
+        const services = await apiFetch('/services');
+        select.innerHTML = '<option value="">Pilih layanan (opsional)</option>' +
+          services.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+        hint.textContent = services.length ? 'Pilih layanan jika sesuai (opsional).' : 'Layanan belum tersedia, Anda tetap bisa kirim tiket.';
+        const pre = new URLSearchParams(location.search).get('service_id');
+        if (pre && services.some(s => String(s.id) === String(pre))) select.value = pre;
+      } catch (err) {
+        hint.textContent = 'Gagal memuat layanan (opsional). Anda tetap bisa kirim tiket.';
+        hint.className = 'mt-1 text-xs text-amber-600';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+      if (!validate()) {
+        showAlert('Periksa kembali data yang diisi.');
+        return;
+      }
+      const payload = {
+        customer_name: form.customer_name.value.trim(),
+        customer_phone: form.customer_phone.value.trim(),
+        customer_email: form.customer_email.value.trim() || null,
+        device_type: form.device_type.value.trim(),
+        brand_model: form.brand_model.value.trim(),
+        complaint: form.complaint.value.trim(),
+        service_id: form.service_id.value ? Number(form.service_id.value) : null,
+      };
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Mengirim...';
+      try {
+        const res = await apiFetch('/tickets', { method: 'POST', body: JSON.stringify(payload) });
+        document.getElementById('success-message').textContent = res.message || 'Permintaan servis berhasil dibuat.';
+        document.getElementById('success-ticket').textContent = res.ticket_code || '-';
+        document.getElementById('success-track-link').href = `cek-status.html?ticket=${encodeURIComponent(res.ticket_code || '')}`;
+        document.getElementById('success-panel').classList.remove('hidden');
+        form.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showAlert(err.message || 'Gagal mengirim permintaan servis.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Kirim Permintaan Servis';
+      }
+    });
+
+    document.getElementById('complaint').addEventListener('input', (e) => {
+      document.getElementById('complaint-count').textContent = `${e.target.value.length}/2000`;
+    });
+
+    document.getElementById('copy-ticket-btn').addEventListener('click', async () => {
+      const code = document.getElementById('success-ticket').textContent.trim();
+      if (!code || code === '-') return;
+      try {
+        await navigator.clipboard.writeText(code);
+        document.getElementById('copy-ticket-btn').textContent = 'Tersalin!';
+        setTimeout(() => { document.getElementById('copy-ticket-btn').textContent = 'Salin'; }, 1500);
+      } catch { /* ignore */ }
+    });
+
+    document.getElementById('new-ticket-btn').addEventListener('click', () => {
+      form.reset();
+      document.getElementById('complaint-count').textContent = '0/2000';
+      form.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; el.classList.add('hidden'); });
+      form.querySelectorAll('input,textarea,select').forEach(el => { el.classList.remove('border-rose-400','focus:ring-rose-500','focus:border-rose-500'); el.classList.add('border-slate-300'); });
+      clearAlert();
+      document.getElementById('success-panel').classList.add('hidden');
+      form.classList.remove('hidden');
+      loadServicesForForm();
+    });
+
+    loadServicesForForm();
+  </script>
+</body>
+</html>
+
