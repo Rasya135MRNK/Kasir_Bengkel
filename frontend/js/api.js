@@ -1,4 +1,4 @@
-﻿const API_BASE = '/api';
+const API_BASE = '/api';
 
 const STATUS_META = {
   menunggu_konfirmasi: { label: 'Menunggu Konfirmasi', badge: 'bg-amber-100 text-amber-800 ring-amber-200', dot: 'bg-amber-500', step: 1 },

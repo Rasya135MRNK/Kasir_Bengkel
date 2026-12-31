@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#2563eb',600:'#1d4ed8',700:'#1e40af',900:'#172554'}}}}}</script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+  <div class="min-h-screen">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white grid place-items-center font-bold">U</div>
+            <div class="hidden sm:block">
+              <div class="font-bold text-slate-900 leading-tight">Bengkel UTC</div>
+              <div class="text-[11px] text-slate-500 -mt-0.5">Dashboard Admin</div>
+            </div>
+          </a>
+          <span class="hidden md:inline-flex text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Manajemen Tiket Servis</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p id="adminName" class="text-sm font-medium text-slate-800">Admin</p>
+            <p id="adminUsername" class="text-xs text-slate-500"></p>
+          </div>
+          <button id="logoutBtn" class="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-700 hover:bg-slate-50">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+      <div id="pageError" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
+
+      <section>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+            <p class="text-sm text-slate-500">Ringkasan permintaan servis dan tiket yang perlu ditindaklanjuti.</p>
+          </div>
+          <button id="refreshBtn" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-sm hover:bg-slate-50">Muat ulang</button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3" id="summaryCards">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Total Tiket</p>
+            <p id="sumTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Menunggu Konfirmasi</p>
+            <p id="sumMenunggu" class="text-2xl font-bold text-amber-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Pemeriksaan</p>
+            <p id="sumPemeriksaan" class="text-2xl font-bold text-blue-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Menunggu Persetujuan</p>
+            <p id="sumPersetujuan" class="text-2xl font-bold text-orange-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Dalam Perbaikan</p>
+            <p id="sumPerbaikan" class="text-2xl font-bold text-indigo-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Selesai</p>
+            <p id="sumSelesai" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">Diambil</p>
+            <p id="sumDiambil" class="text-2xl font-bold text-slate-700 mt-1">0</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 md:p-5 border-b border-slate-200">
+          <div class="flex flex-col lg:flex-row lg:items-end gap-3 justify-between">
+            <div>
+              <h2 class="font-semibold text-slate-900">Daftar Permintaan Servis</h2>
+              <p class="text-sm text-slate-500">Cari, filter, dan kelola tiket.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:flex gap-3">
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Cari (tiket/nama/HP/perangkat)</label>
+                <input id="filterQ" type="text" class="w-full lg:w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="UTC-... / nama" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Status</label>
+                <select id="filterStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="">Semua status</option>
+                  <option value="menunggu_konfirmasi">Menunggu Konfirmasi</option>
+                  <option value="pemeriksaan">Pemeriksaan</option>
+                  <option value="menunggu_persetujuan">Menunggu Persetujuan</option>
+                  <option value="dalam_perbaikan">Dalam Perbaikan</option>
+                  <option value="selesai">Selesai</option>
+                  <option value="diambil">Diambil</option>
+                  <option value="dibatalkan">Dibatalkan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Dari tanggal</label>
+                <input id="filterFrom" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Sampai tanggal</label>
+                <input id="filterTo" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="flex items-end gap-2">
+                <button id="applyFilterBtn" class="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">Terapkan</button>
+                <button id="resetFilterBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-sm hover:bg-slate-50">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="text-left px-4 py-3 font-medium">Tiket</th>
+                <th class="text-left px-4 py-3 font-medium">Pelanggan</th>
+                <th class="text-left px-4 py-3 font-medium">Perangkat</th>
+                <th class="text-left px-4 py-3 font-medium">Status</th>
+                <th class="text-left px-4 py-3 font-medium">Diperbarui</th>
+                <th class="text-left px-4 py-3 font-medium">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTbody" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-4 py-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+          <p id="paginationInfo" class="text-slate-500">-</p>
+          <div class="flex items-center gap-2">
+            <button id="prevPageBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-50">Sebelumnya</button>
+            <span id="pageIndicator" class="text-slate-600 px-2"></span>
+            <button id="nextPageBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-50">Berikutnya</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailModal" class="hidden fixed inset-0 z-40">
+    <div class="absolute inset-0 bg-slate-900/40" id="modalBackdrop"></div>
+    <div class="absolute inset-0 overflow-y-auto p-4">
+      <div class="max-w-4xl mx-auto my-8 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Detail Tiket</p>
+            <h3 id="modalTicketCode" class="font-mono text-xl font-bold text-slate-900 mt-1">-</h3>
+          </div>
+          <button id="closeModalBtn" class="w-9 h-9 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 grid place-items-center" aria-label="Tutup">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-5 grid lg:grid-cols-2 gap-6">
+          <div class="space-y-5">
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-3">Informasi Pelanggan & Perangkat</h4>
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                <div><dt class="text-slate-500">Nama</dt><dd id="dCustomerName" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div><dt class="text-slate-500">No. HP</dt><dd id="dContact" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div><dt class="text-slate-500">Email</dt><dd id="dEmail" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div><dt class="text-slate-500">Jenis Perangkat</dt><dd id="dDeviceType" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div class="sm:col-span-2"><dt class="text-slate-500">Merek / Model</dt><dd id="dDeviceModel" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div class="sm:col-span-2"><dt class="text-slate-500">Layanan</dt><dd id="dServiceName" class="text-slate-800 font-medium mt-0.5"></dd></div>
+                <div class="sm:col-span-2"><dt class="text-slate-500">Keluhan</dt><dd id="dComplaint" class="text-slate-800 mt-0.5 whitespace-pre-wrap"></dd></div>
+                <div><dt class="text-slate-500">Dibuat</dt><dd id="dCreatedAt" class="text-slate-800 mt-0.5"></dd></div>
+                <div><dt class="text-slate-500">Status Saat Ini</dt><dd id="dStatus" class="mt-0.5"></dd></div>
+              </dl>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5">
+              <h4 class="font-semibold text-slate-900 mb-3">Perbarui Status</h4>
+              <div id="updateError" class="hidden mb-3 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm"></div>
+              <div id="updateSuccess" class="hidden mb-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm"></div>
+              <form id="updateStatusForm" class="space-y-3">
+                <input type="hidden" id="updateTicketId" />
+                <div>
+                  <label for="newStatus" class="block text-sm font-medium text-slate-700 mb-1">Status baru</label>
+                  <select id="newStatus" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="menunggu_konfirmasi">Menunggu Konfirmasi</option>
+                    <option value="pemeriksaan">Pemeriksaan</option>
+                    <option value="menunggu_persetujuan">Menunggu Persetujuan</option>
+                    <option value="dalam_perbaikan">Dalam Perbaikan</option>
+                    <option value="selesai">Selesai</option>
+                    <option value="diambil">Diambil</option>
+                    <option value="dibatalkan">Dibatalkan</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="newNote" class="block text-sm font-medium text-slate-700 mb-1">Catatan untuk pelanggan (opsional)</label>
+                  <textarea id="newNote" rows="3" maxlength="1000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Contoh: Perangkat sedang diperiksa, estimasi selesai 2 hari."></textarea>
+                  <p class="mt-1 text-xs text-slate-500">Catatan ini akan tampil di halaman Cek Status pelanggan.</p>
+                </div>
+                <button id="saveStatusBtn" type="submit" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 disabled:opacity-60">Simpan Perubahan</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="border-t lg:border-t-0 lg:border-l border-slate-200 pt-5 lg:pt-0 lg:pl-6">
+            <h4 class="font-semibold text-slate-900 mb-3">Riwayat Status</h4>
+            <div id="detailTimeline" class="space-y-4 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let currentPage = 1;
+    const pageSize = 10;
+    let totalItems = 0;
+    let currentAdmin = null;
+    const tbody = document.getElementById('ticketsTbody');
+    const pageError = document.getElementById('pageError');
+
+    function showPageError(msg) { pageError.textContent = msg; pageError.classList.remove('hidden'); }
+    function clearPageError() { pageError.classList.add('hidden'); pageError.textContent = ''; }
+
+    async function ensureAuth() {
+      try {
+        currentAdmin = await apiFetch('/admin/me');
+        document.getElementById('adminName').textContent = currentAdmin.name || 'Admin';
+        document.getElementById('adminUsername').textContent = '@' + (currentAdmin.username || '');
+        return true;
+      } catch (err) {
+        window.location.href = '/admin/login.html';
+        return false;
+      }
+    }
+
+    async function loadSummary() {
+      try {
+        const s = await apiFetch('/admin/summary');
+        document.getElementById('sumTotal').textContent = s.total ?? 0;
+        document.getElementById('sumMenunggu').textContent = s.menunggu_konfirmasi || 0;
+        document.getElementById('sumPemeriksaan').textContent = s.pemeriksaan || 0;
+        document.getElementById('sumPersetujuan').textContent = s.menunggu_persetujuan || 0;
+        document.getElementById('sumPerbaikan').textContent = s.dalam_perbaikan || 0;
+        document.getElementById('sumSelesai').textContent = s.selesai || 0;
+        document.getElementById('sumDiambil').textContent = s.diambil || 0;
+      } catch (err) { console.error(err); }
+    }
+
+    function buildQuery() {
+      const params = new URLSearchParams();
+      params.set('page', String(currentPage));
+      params.set('page_size', String(pageSize));
+      const q = document.getElementById('filterQ').value.trim();
+      const status = document.getElementById('filterStatus').value;
+      const dateFrom = document.getElementById('filterFrom').value;
+      const dateTo = document.getElementById('filterTo').value;
+      if (q) params.set('q', q);
+      if (status) params.set('status', status);
+      if (dateFrom) params.set('date_from', dateFrom);
+      if (dateTo) params.set('date_to', dateTo);
+      return params.toString();
+    }
+
+    async function loadTickets() {
+      clearPageError();
+      tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Memuat data...</td></tr>';
+      try {
+        const data = await apiFetch('/admin/tickets?' + buildQuery());
+        totalItems = data.total || 0;
+        const items = data.items || [];
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Tidak ada tiket ditemukan.</td></tr>';
+        } else {
+          tbody.innerHTML = items.map(t => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3">
+                <div class="font-mono text-xs font-semibold text-slate-900">${escapeHTML(t.ticket_code)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${formatDate(t.created_at)}</div>
+              </td>
+              <td class="px-4 py-3">
+                <div class="font-medium text-slate-800">${escapeHTML(t.customer_name)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHTML(t.customer_phone || '-')}</div>
+              </td>
+              <td class="px-4 py-3">
+                <div class="text-slate-800">${escapeHTML(t.device_type)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHTML(t.brand_model || '')}</div>
+              </td>
+              <td class="px-4 py-3">${badgeHTML(t.status)}</td>
+              <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${formatDate(t.updated_at)}</td>
+              <td class="px-4 py-3">
+                <button data-id="${t.id}" class="btn-detail px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-white hover:border-brand-300 hover:text-brand-700">Detail / Update</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        document.getElementById('pageIndicator').textContent = `Halaman ${currentPage} / ${totalPages}`;
+        document.getElementById('paginationInfo').textContent = `Menampilkan ${items.length} dari ${totalItems} tiket`;
+        document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+        document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+
+        document.querySelectorAll('.btn-detail').forEach(btn => {
+          btn.addEventListener('click', () => openDetail(btn.dataset.id));
+        });
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-rose-600">Gagal memuat data tiket.</td></tr>';
+        if (err.status === 401) window.location.href = '/admin/login.html';
+      }
+    }
+
+    function openModal() { document.getElementById('detailModal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('detailModal').classList.add('hidden'); }
+
+    async function openDetail(ticketId) {
+      document.getElementById('updateError').classList.add('hidden');
+      document.getElementById('updateSuccess').classList.add('hidden');
+      try {
+        const t = await apiFetch('/admin/tickets/' + encodeURIComponent(ticketId));
+        document.getElementById('modalTicketCode').textContent = t.ticket_code;
+        document.getElementById('dCustomerName').textContent = t.customer_name || '-';
+        document.getElementById('dContact').textContent = t.customer_phone || '-';
+        document.getElementById('dEmail').textContent = t.customer_email || '-';
+        document.getElementById('dDeviceType').textContent = t.device_type || '-';
+        document.getElementById('dDeviceModel').textContent = t.brand_model || '-';
+        document.getElementById('dServiceName').textContent = t.service_name || '-';
+        document.getElementById('dComplaint').textContent = t.complaint || '-';
+        document.getElementById('dCreatedAt').textContent = formatDate(t.created_at);
+        document.getElementById('dStatus').innerHTML = badgeHTML(t.status);
+        document.getElementById('updateTicketId').value = t.id;
+        document.getElementById('newStatus').value = t.status;
+        document.getElementById('newNote').value = '';
+
+        const tl = document.getElementById('detailTimeline');
+        const logs = t.status_logs || [];
+        tl.innerHTML = logs.length ? logs.map((l, idx) => `
+          <div class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <div class="w-2.5 h-2.5 rounded-full ${idx === 0 ? 'bg-brand-600' : 'bg-slate-300'} mt-1.5"></div>
+              ${idx < logs.length - 1 ? '<div class="w-px flex-1 bg-slate-200 my-1"></div>' : ''}
+            </div>
+            <div class="pb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                ${badgeHTML(l.status)}
+                <span class="text-xs text-slate-500">${formatDate(l.created_at)}</span>
+              </div>
+              <p class="text-slate-600 mt-1">${escapeHTML(l.public_note || 'Status diperbarui.')}</p>
+            </div>
+          </div>
+        `).join('') : '<p class="text-slate-500">Belum ada riwayat.</p>';
+
+        openModal();
+      } catch (err) {
+        alert(err.message || 'Gagal memuat detail tiket.');
+        if (err.status === 401) window.location.href = '/admin/login.html';
+      }
+    }
+
+    document.getElementById('updateStatusForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('updateTicketId').value;
+      const status = document.getElementById('newStatus').value;
+      const note = document.getElementById('newNote').value.trim();
+      const errEl = document.getElementById('updateError');
+      const okEl = document.getElementById('updateSuccess');
+      const btn = document.getElementById('saveStatusBtn');
+      errEl.classList.add('hidden'); okEl.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        await apiFetch('/admin/tickets/' + encodeURIComponent(id) + '/status', {
+          method: 'PATCH',
+          body: JSON.stringify({ status, public_note: note || null }),
+        });
+        await Promise.all([loadSummary(), loadTickets(), openDetail(id)]);
+        okEl.textContent = 'Status berhasil diperbarui.';
+        okEl.classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal memperbarui status.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try { await apiFetch('/admin/logout', { method: 'POST' }); } catch (_) {}
+      window.location.href = '/admin/login.html';
+    });
+    document.getElementById('refreshBtn').addEventListener('click', () => { loadSummary(); loadTickets(); });
+    document.getElementById('applyFilterBtn').addEventListener('click', () => { currentPage = 1; loadTickets(); });
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      document.getElementById('filterQ').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterFrom').value = '';
+      document.getElementById('filterTo').value = '';
+      currentPage = 1;
+      loadTickets();
+    });
+    document.getElementById('prevPageBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; loadTickets(); } });
+    document.getElementById('nextPageBtn').addEventListener('click', () => { currentPage++; loadTickets(); });
+    document.getElementById('filterQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') { currentPage = 1; loadTickets(); } });
+
+    (async () => {
+      const ok = await ensureAuth();
+      if (!ok) return;
+      await Promise.all([loadSummary(), loadTickets()]);
+    })();
+  </script>
+</body>
+</html>
