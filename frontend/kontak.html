@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kontak dan lokasi Bengkel UTC. Hubungi kami untuk informasi servis elektronik & gadget.">
+  <title>Kontak - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <div class="leading-tight">
+            <span class="block font-bold text-slate-900">Bengkel UTC</span>
+            <span class="block text-[11px] text-slate-500 -mt-0.5">Servis Elektronik & Gadget</span>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a data-nav href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+          <a data-nav href="layanan.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+          <a data-nav href="cek-status.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+          <a data-nav href="artikel.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+          <a data-nav href="kontak.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="pesan-servis.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm">Pesan Servis</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg data-icon="open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg data-icon="close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-100 mt-1 pt-3 space-y-1">
+        <a data-nav href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+        <a data-nav href="layanan.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+        <a data-nav href="cek-status.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+        <a data-nav href="artikel.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+        <a data-nav href="kontak.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        <a href="pesan-servis.html" class="block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 text-center">Pesan Servis</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-blue-600 font-semibold text-sm">Hubungi kami</p>
+        <h1 class="mt-2 text-3xl font-bold text-slate-900">Kontak & Lokasi</h1>
+        <p class="mt-2 text-slate-600 max-w-2xl">Informasi kontak dan lokasi Bengkel UTC. (Data di bawah ini bersifat dummy untuk MVP.)</p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+            <h2 class="font-semibold text-slate-900 text-lg">Informasi Bengkel</h2>
+            <div class="mt-5 space-y-5">
+              <div class="flex gap-4">
+                <div class="h-11 w-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-medium text-slate-900">Alamat</p>
+                  <p class="text-sm text-slate-600 mt-1">Jl. Contoh No. 123, Kel. Dummy, Kec. Contoh, Kota Dummy 12345</p>
+                  <p class="text-xs text-slate-400 mt-1">(Placeholder — ganti dengan alamat asli)</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="h-11 w-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-medium text-slate-900">Jam Operasional</p>
+                  <ul class="text-sm text-slate-600 mt-1 space-y-1">
+                    <li class="flex justify-between gap-6"><span>Senin – Jumat</span><span class="font-medium text-slate-700">09.00 – 17.00</span></li>
+                    <li class="flex justify-between gap-6"><span>Sabtu</span><span class="font-medium text-slate-700">09.00 – 15.00</span></li>
+                    <li class="flex justify-between gap-6"><span>Minggu / Libur</span><span class="font-medium text-slate-500">Tutup</span></li>
+                  </ul>
+                  <p class="text-xs text-slate-400 mt-1">(Placeholder — konfirmasi jam operasional)</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="h-11 w-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.252-.149-2.868.853.853-2.868-.149-.252A8 8 0 1112 20z"/></svg>
+                </div>
+                <div>
+                  <p class="font-medium text-slate-900">WhatsApp</p>
+                  <p class="text-sm text-slate-600 mt-1">+62 812-3456-7890</p>
+                  <a href="https://wa.me/6281234567890?text=Halo%20Bengkel%20UTC%2C%20saya%20ingin%20bertanya%20tentang%20servis." target="_blank" rel="noopener" class="mt-2 inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700">Chat WhatsApp</a>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="h-11 w-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <p class="font-medium text-slate-900">Email</p>
+                  <p class="text-sm text-slate-600 mt-1">admin@bengkelutc-dummy.test</p>
+                  <p class="text-xs text-slate-400 mt-1">(Placeholder)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-900">
+            <p class="font-medium">Catatan MVP</p>
+            <p class="mt-1 text-amber-800">Alamat, jam operasional, nomor WA, dan email di atas adalah data dummy. Ganti dengan data resmi Bengkel UTC sebelum dipublikasikan.</p>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-semibold text-slate-900">Lokasi (Peta Placeholder)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Ganti embed ini dengan lokasi Google Maps asli.</p>
+              </div>
+            </div>
+            <div class="aspect-video bg-slate-100">
+              <iframe
+                title="Peta lokasi Bengkel UTC (placeholder)"
+                class="w-full h-full"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Jakarta&output=embed">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="bg-blue-600 text-white rounded-2xl p-6">
+            <h3 class="font-semibold text-lg">Ingin langsung buat tiket?</h3>
+            <p class="mt-2 text-blue-100 text-sm">Anda tidak perlu menunggu — ajukan permintaan servis online sekarang.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a href="pesan-servis.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-white text-blue-700 font-semibold text-sm hover:bg-blue-50">Pesan Servis</a>
+              <a href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-500 text-white font-semibold text-sm hover:bg-blue-400 ring-1 ring-white/30">Cek Status</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <span class="font-bold text-white">Bengkel UTC</span>
+        </div>
+        <p class="text-sm text-slate-400">Layanan servis elektronik & gadget. Cepat, transparan, dan terpercaya.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="layanan.html" class="hover:text-white">Layanan</a></li>
+          <li><a href="pesan-servis.html" class="hover:text-white">Pesan Servis</a></li>
+          <li><a href="cek-status.html" class="hover:text-white">Cek Status</a></li>
+          <li><a href="artikel.html" class="hover:text-white">Artikel/FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Kontak (Dummy)</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Jl. Contoh No. 123, Kota Dummy</li>
+          <li>Senin–Sabtu, 09.00–17.00</li>
+          <li><a href="https://wa.me/6281234567890" class="hover:text-white" target="_blank" rel="noopener">WhatsApp: +62 812-3456-7890</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Lacak Tiket</h4>
+        <p class="text-sm text-slate-400 mb-3">Sudah punya nomor tiket? Cek progresnya di sini.</p>
+        <a href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Cek Status</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
+        <span>&copy; 2026 Bengkel UTC. All rights reserved.</span>
+        <span>Data kontak bersifat dummy untuk keperluan MVP.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar layanan servis elektronik dan gadget di Bengkel UTC.">
+  <title>Layanan - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <div class="leading-tight">
+            <span class="block font-bold text-slate-900">Bengkel UTC</span>
+            <span class="block text-[11px] text-slate-500 -mt-0.5">Servis Elektronik & Gadget</span>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a data-nav href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+          <a data-nav href="layanan.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+          <a data-nav href="cek-status.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+          <a data-nav href="artikel.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+          <a data-nav href="kontak.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="pesan-servis.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm">Pesan Servis</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg data-icon="open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg data-icon="close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-100 mt-1 pt-3 space-y-1">
+        <a data-nav href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+        <a data-nav href="layanan.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+        <a data-nav href="cek-status.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+        <a data-nav href="artikel.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+        <a data-nav href="kontak.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        <a href="pesan-servis.html" class="block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 text-center">Pesan Servis</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-blue-600 font-semibold text-sm">Layanan kami</p>
+        <h1 class="mt-2 text-3xl font-bold text-slate-900">Layanan Servis</h1>
+        <p class="mt-2 text-slate-600 max-w-2xl">Berbagai layanan perbaikan elektronik & gadget yang kami tangani. Pilih layanan yang sesuai lalu buat tiket servis.</p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <p id="service-count" class="text-sm text-slate-500"></p>
+        <div class="w-full sm:w-72">
+          <label for="service-search" class="sr-only">Cari layanan</label>
+          <input id="service-search" type="text" placeholder="Cari layanan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+      <div id="services-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+      <div class="rounded-2xl bg-blue-50 border border-blue-100 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900">Tidak yakin kerusakannya?</h2>
+          <p class="text-slate-600 text-sm mt-1">Tetap bisa buat tiket servis dan jelaskan keluhannya. Tim kami akan membantu pengecekan.</p>
+        </div>
+        <a href="pesan-servis.html" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 shrink-0">Pesan Servis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <span class="font-bold text-white">Bengkel UTC</span>
+        </div>
+        <p class="text-sm text-slate-400">Layanan servis elektronik & gadget. Cepat, transparan, dan terpercaya.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="layanan.html" class="hover:text-white">Layanan</a></li>
+          <li><a href="pesan-servis.html" class="hover:text-white">Pesan Servis</a></li>
+          <li><a href="cek-status.html" class="hover:text-white">Cek Status</a></li>
+          <li><a href="artikel.html" class="hover:text-white">Artikel/FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Kontak (Dummy)</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Jl. Contoh No. 123, Kota Dummy</li>
+          <li>Senin–Sabtu, 09.00–17.00</li>
+          <li><a href="https://wa.me/6281234567890" class="hover:text-white" target="_blank" rel="noopener">WhatsApp: +62 812-3456-7890</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Lacak Tiket</h4>
+        <p class="text-sm text-slate-400 mb-3">Sudah punya nomor tiket? Cek progresnya di sini.</p>
+        <a href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Cek Status</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
+        <span>&copy; 2026 Bengkel UTC. All rights reserved.</span>
+        <span>Data kontak bersifat dummy untuk keperluan MVP.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    let allServices = [];
+
+    function renderServices(items) {
+      const el = document.getElementById('services-list');
+      const count = document.getElementById('service-count');
+      count.textContent = items.length ? `${items.length} layanan tersedia` : '';
+      if (!items.length) {
+        renderEmpty(el, 'Layanan tidak ditemukan.');
+        return;
+      }
+      el.innerHTML = items.map(s => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-3">
+            <div class="h-11 w-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+            </div>
+            ${s.category ? `<span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">${escapeHTML(s.category)}</span>` : '<span></span>'}
+          </div>
+          <h2 class="mt-4 font-semibold text-slate-900 text-lg">${escapeHTML(s.name)}</h2>
+          <p class="mt-2 text-sm text-slate-600 flex-1">${escapeHTML(s.description || 'Layanan perbaikan profesional oleh teknisi Bengkel UTC.')}</p>
+          <a href="pesan-servis.html?service_id=${encodeURIComponent(s.id)}" class="mt-5 inline-flex items-center text-sm font-semibold text-blue-700 hover:text-blue-800">
+            Pesan layanan ini
+            <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+      `).join('');
+    }
+
+    async function loadServices() {
+      const el = document.getElementById('services-list');
+      renderLoading(el, 'Memuat daftar layanan...');
+      try {
+        allServices = await apiFetch('/services');
+        renderServices(allServices);
+      } catch (err) {
+        renderError(el, err.message, 'loadServices');
+      }
+    }
+
+    document.getElementById('service-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = allServices.filter(s =>
+        (s.name || '').toLowerCase().includes(q) ||
+        (s.description || '').toLowerCase().includes(q) ||
+        (s.category || '').toLowerCase().includes(q)
+      );
+      renderServices(filtered);
+    });
+
+    loadServices();
+  </script>
+</body>
+</html>
+

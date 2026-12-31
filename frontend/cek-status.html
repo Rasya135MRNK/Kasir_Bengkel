@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cek status servis Bengkel UTC menggunakan nomor tiket.">
+  <title>Cek Status - Bengkel UTC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <div class="leading-tight">
+            <span class="block font-bold text-slate-900">Bengkel UTC</span>
+            <span class="block text-[11px] text-slate-500 -mt-0.5">Servis Elektronik & Gadget</span>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a data-nav href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+          <a data-nav href="layanan.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+          <a data-nav href="cek-status.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+          <a data-nav href="artikel.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+          <a data-nav href="kontak.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="pesan-servis.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm">Pesan Servis</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg data-icon="open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg data-icon="close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-100 mt-1 pt-3 space-y-1">
+        <a data-nav href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+        <a data-nav href="layanan.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Layanan</a>
+        <a data-nav href="cek-status.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cek Status</a>
+        <a data-nav href="artikel.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Artikel</a>
+        <a data-nav href="kontak.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+        <a href="pesan-servis.html" class="block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 text-center">Pesan Servis</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <p class="text-blue-600 font-semibold text-sm">Pelacakan servis</p>
+        <h1 class="mt-2 text-3xl font-bold text-slate-900">Cek Status Tiket</h1>
+        <p class="mt-2 text-slate-600 max-w-2xl">Masukkan nomor tiket untuk melihat status terbaru perbaikan perangkat Anda.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <form id="track-form" class="flex flex-col sm:flex-row gap-3" novalidate>
+          <div class="flex-1">
+            <label for="ticket_code" class="block text-sm font-medium text-slate-700 mb-1">Nomor Tiket</label>
+            <input id="ticket_code" name="ticket_code" type="text" placeholder="Contoh: UTC-20261231-AB12" autocomplete="off"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm font-mono uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <p id="ticket-error" class="mt-1 text-xs text-rose-600 hidden"></p>
+          </div>
+          <div class="sm:pt-6">
+            <button id="track-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="track-btn-text">Cek Status</span>
+            </button>
+          </div>
+        </form>
+        <p class="mt-3 text-xs text-slate-500">Nomor tiket diberikan setelah Anda mengirim form pemesanan servis.</p>
+      </div>
+
+      <div id="result" class="mt-6"></div>
+
+      <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+        <p class="font-medium text-slate-700">Privasi</p>
+        <p class="mt-1">Halaman ini hanya menampilkan status dan catatan publik dari teknisi/admin. Data pribadi pelanggan tidak ditampilkan.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">UTC</span>
+          <span class="font-bold text-white">Bengkel UTC</span>
+        </div>
+        <p class="text-sm text-slate-400">Layanan servis elektronik & gadget. Cepat, transparan, dan terpercaya.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="layanan.html" class="hover:text-white">Layanan</a></li>
+          <li><a href="pesan-servis.html" class="hover:text-white">Pesan Servis</a></li>
+          <li><a href="cek-status.html" class="hover:text-white">Cek Status</a></li>
+          <li><a href="artikel.html" class="hover:text-white">Artikel/FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Kontak (Dummy)</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Jl. Contoh No. 123, Kota Dummy</li>
+          <li>Senin–Sabtu, 09.00–17.00</li>
+          <li><a href="https://wa.me/6281234567890" class="hover:text-white" target="_blank" rel="noopener">WhatsApp: +62 812-3456-7890</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Lacak Tiket</h4>
+        <p class="text-sm text-slate-400 mb-3">Sudah punya nomor tiket? Cek progresnya di sini.</p>
+        <a href="cek-status.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Cek Status</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
+        <span>&copy; 2026 Bengkel UTC. All rights reserved.</span>
+        <span>Data kontak bersifat dummy untuk keperluan MVP.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.getElementById('track-form');
+    const input = document.getElementById('ticket_code');
+    const resultEl = document.getElementById('result');
+    const errEl = document.getElementById('ticket-error');
+    const btn = document.getElementById('track-btn');
+    const btnText = document.getElementById('track-btn-text');
+
+    function showInputError(msg) {
+      errEl.textContent = msg;
+      errEl.classList.toggle('hidden', !msg);
+      input.classList.toggle('border-rose-400', !!msg);
+      input.classList.toggle('border-slate-300', !msg);
+    }
+
+    function statusStepIndex(status) {
+      const idx = STATUS_FLOW.indexOf(status);
+      return idx;
+    }
+
+    function renderProgress(currentStatus) {
+      if (currentStatus === 'dibatalkan') {
+        return `
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800">
+            <p class="font-medium">Tiket dibatalkan.</p>
+            <p class="mt-1">Silakan hubungi Bengkel UTC jika Anda membutuhkan bantuan lebih lanjut.</p>
+          </div>`;
+      }
+      const currentIdx = statusStepIndex(currentStatus);
+      return `
+        <div class="overflow-x-auto">
+          <ol class="flex items-start min-w-[560px] sm:min-w-0 gap-0">
+            ${STATUS_FLOW.map((s, i) => {
+              const done = currentIdx >= i && currentIdx !== -1;
+              const current = currentIdx === i;
+              const isLast = i === STATUS_FLOW.length - 1;
+              return `
+                <li class="flex-1 ${isLast ? '' : 'pr-2'}">
+                  <div class="flex items-center">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold shrink-0 ${done ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'} ${current ? 'ring-4 ring-blue-100' : ''}">${done ? '&#10003;' : i + 1}</span>
+                    ${!isLast ? `<div class="h-1 flex-1 mx-2 rounded ${currentIdx > i ? 'bg-blue-600' : 'bg-slate-200'}"></div>` : ''}
+                  </div>
+                  <p class="mt-2 text-[11px] leading-tight ${done ? 'text-slate-800 font-medium' : 'text-slate-400'} pr-2">${escapeHTML(statusLabel(s))}</p>
+                </li>`;
+            }).join('')}
+          </ol>
+        </div>`;
+    }
+
+    function renderResult(data) {
+      const notes = Array.isArray(data.public_notes) ? data.public_notes : [];
+      resultEl.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <p class="text-xs text-slate-500 uppercase tracking-wide">Nomor Tiket</p>
+                <p class="mt-1 text-2xl font-extrabold text-slate-900 font-mono tracking-wide">${escapeHTML(data.ticket_code)}</p>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">Status Saat Ini</p>
+                ${badgeHTML(data.status)}
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">Pembaruan terakhir: <span class="text-slate-700 font-medium">${formatDate(data.updated_at)}</span></p>
+            <div class="mt-6">
+              <p class="text-sm font-medium text-slate-700 mb-3">Progres</p>
+              ${renderProgress(data.status)}
+            </div>
+          </div>
+          <div class="p-6 sm:p-8">
+            <h2 class="font-semibold text-slate-900">Riwayat & Catatan Publik</h2>
+            <p class="text-sm text-slate-500 mt-1">Informasi pembaruan status dari admin/teknisi.</p>
+            ${notes.length === 0 ? `
+              <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-slate-500 text-sm">
+                Belum ada catatan publik.
+              </div>
+            ` : `
+              <ol class="mt-5 space-y-0">
+                ${notes.map((n, i) => `
+                  <li class="relative pl-8 pb-6 ${i === notes.length - 1 ? 'pb-0' : ''}">
+                    <span class="absolute left-0 top-1.5 h-3 w-3 rounded-full ${i === 0 ? statusDot(n.status) : 'bg-slate-300'} ring-4 ring-white"></span>
+                    ${i !== notes.length - 1 ? '<span class="absolute left-[5px] top-4 bottom-0 w-px bg-slate-200"></span>' : ''}
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${badgeHTML(n.status)}
+                      <span class="text-xs text-slate-500">${formatDate(n.created_at)}</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-700">${n.public_note ? escapeHTML(n.public_note) : '<span class="text-slate-400 italic">Tidak ada catatan.</span>'}</p>
+                  </li>
+                `).join('')}
+              </ol>
+            `}
+          </div>
+        </div>`;
+    }
+
+    async function lookup(code) {
+      const ticket = (code || '').trim().toUpperCase();
+      if (!ticket) { showInputError('Nomor tiket wajib diisi.'); return; }
+      if (ticket.length < 5) { showInputError('Nomor tiket tidak valid.'); return; }
+      showInputError('');
+      input.value = ticket;
+      const url = new URL(location.href);
+      url.searchParams.set('ticket', ticket);
+      history.replaceState(null, '', url);
+
+      btn.disabled = true;
+      btnText.textContent = 'Mencari...';
+      renderLoading(resultEl, 'Mencari tiket...');
+      try {
+        const data = await apiFetch(`/tickets/${encodeURIComponent(ticket)}`);
+        renderResult(data);
+      } catch (err) {
+        if (err.status === 404) {
+          resultEl.innerHTML = `
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
+              <p class="font-semibold">Tiket tidak ditemukan</p>
+              <p class="text-sm mt-1">Nomor tiket <span class="font-mono font-medium">${escapeHTML(ticket)}</span> tidak ditemukan. Pastikan kode sudah benar.</p>
+            </div>`;
+        } else {
+          renderError(resultEl, err.message, null);
+        }
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Cek Status';
+      }
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); lookup(input.value); });
+
+    const initial = new URLSearchParams(location.search).get('ticket');
+    if (initial) { input.value = initial; lookup(initial); }
+  </script>
+</body>
+</html>
+
